@@ -11,17 +11,17 @@
 
 This repository contains the implementation of three machine learning tasks.
 
-### Task A – Numerical Dataset
-- Notebook: Coming soon
-- Report: Coming soon
+Task A – Breast Cancer Diagnosis
 
-### Task B3 – Clothing Review Ratings
-- Notebook: Coming soon
-- Report: Coming soon
+A machine learning project focused on analyzing breast cancer data and predicting whether a tumor is malignant or benign using classification techniques.
 
-### Task C3 – Image Captioning
-- Notebook: Coming soon
-- Report: Coming soon
+Task B3 – Clothing Review Ratings
+
+A machine learning project focused on analyzing clothing review data and predicting customer ratings based on available review information.
+
+Task C3 – Image Captioning
+
+A deep learning project focused on generating meaningful textual descriptions of images using computer vision and natural language processing techniques.
 
 ## Repository Structure
 
