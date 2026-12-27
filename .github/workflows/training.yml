@@ -1,0 +1,69 @@
+name: Run numerical and mixed experiments
+on:
+  push:
+    branches: [training-101]
+    paths: ['.github/workflows/training.yml', '**/*.ipynb']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [A1, A2, A3, B1, B2, B3]
+    env:
+      TASK: ${{ matrix.task }}
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          grep -Ev '^(torch|datasets|transformers|sentencepiece|sacremoses|sacrebleu|rouge-score|nltk|jupyterlab|nbconvert)' requirements.txt > /tmp/cpu.txt
+          python -m pip install -q -r /tmp/cpu.txt
+          python -m ipykernel install --user --name python3
+      - run: python execute.py "$TASK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: output-${{ matrix.task }}
+          retention-days: 3
+          path: |
+            ${{ matrix.task }}_*/*.ipynb
+            ${{ matrix.task }}_*/figures/*.png
+            ${{ matrix.task }}_*/report/source/metrics*.tex
+            ${{ matrix.task }}_*/report/source/comparison.csv
+  collect:
+    if: always() && !cancelled()
+    needs: run
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: outputs
+      - name: Save successful runs for review
+        run: |
+          for task in A1 A2 A3 B1 B2 B3; do
+            src="outputs/output-$task"
+            [ -d "$src" ] || continue
+            dest=$(echo "$task"_*/)
+            if [ -d "$src/$dest" ]; then src="$src/$dest"; fi
+            cp -r "$src/." "$dest"
+            git add "$dest"
+            git add -f "$dest/report/source/comparison.csv"
+          done
+          git diff --cached --quiet && exit 1
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Save executed notebooks and comparison tables for review"
+          git push origin HEAD:refs/heads/results-$GITHUB_RUN_ID
