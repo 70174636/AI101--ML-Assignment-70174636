@@ -1,13 +1,5 @@
-# Task A – Numerical Dataset
+# B3 Clothing Review Ratings
 
-This folder contains the implementation of the numerical machine learning task.
+Predict stars from review language and metadata using macro F1. Recommended IND comes with the rating and would leak information.
 
-## Contents
-- Dataset preprocessing
-- Exploratory Data Analysis
-- Model training
-- Model evaluation
-- Results and analysis
-- Final report
-
-Notebook and report will be added here.
+Compare Logistic, linear SVM, forest. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](B3_Clothing_Review_Ratings.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
