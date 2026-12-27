@@ -1,3 +1,6 @@
-# C1 · Figures
+# C1 figures
 
-Sentence lengths, training loss and translation attention maps. The notebook saves the plots here during execution.
+- [attention0](<attention0.png>)
+- [attention1](<attention1.png>)
+- [GRU-loss](<GRU-loss.png>)
+- [length](<length.png>)

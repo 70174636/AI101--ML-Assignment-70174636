@@ -18,7 +18,7 @@ The assignment covers numerical prediction, classification and regression with t
 | [B1 · Fake Job Postings](B1_Fake_Job_Postings) | Bonus | [Open](B1_Fake_Job_Postings/B1_notebook.ipynb) | [PDF](B1_Fake_Job_Postings/report/70174636_B1_Report.pdf) |
 | [B2 · Wine Review Scores](B2_Wine_Review_Scores) | Bonus | [Open](B2_Wine_Review_Scores/B2_notebook.ipynb) | [PDF](B2_Wine_Review_Scores/report/70174636_B2_Report.pdf) |
 | [B3 · Clothing Review Ratings](B3_Clothing_Review_Ratings) | Graded | [Open](B3_Clothing_Review_Ratings/B3_notebook.ipynb) | [PDF](B3_Clothing_Review_Ratings/report/70174636_B3_Report.pdf) |
-| [C1 · English to Urdu Translation](C1_English_Urdu_Translation) | Bonus | [Open](C1_English_Urdu_Translation/C1_notebook.ipynb) | Pending |
+| [C1 · English to Urdu Translation](C1_English_Urdu_Translation) | Bonus | [Open](C1_English_Urdu_Translation/C1_notebook.ipynb) | [PDF](C1_English_Urdu_Translation/report/70174636_C1_Report.pdf) |
 | [C2 · News Summarisation](C2_News_Summarisation) | Bonus | [Open](C2_News_Summarisation/C2_notebook.ipynb) | Pending |
 | [C3 · Image Captioning](C3_Image_Captioning) | Graded | [Open](C3_Image_Captioning/C3_notebook.ipynb) | [PDF](C3_Image_Captioning/report/70174636_C3_Report.pdf) |
 
@@ -35,6 +35,7 @@ Experiments used Python 3.11 on GitHub Actions. Pools A and B show test scores f
 | [B2](B2_Wine_Review_Scores/report/source/comparison.csv) | Ridge | MAE (points) | 1.1476 |
 | [B3](B3_Clothing_Review_Ratings/report/source/comparison.csv) | Logistic balanced | Macro F1 | 0.4823 |
 | [C3](C3_Image_Captioning/report/source/comparison.csv) | ResNet50 beam 3 | Corpus BLEU-4 | 0.2044 |
+| [C1](C1_English_Urdu_Translation/report/source/comparison.csv) | Marian | sacreBLEU | 26.0194 |
 
 A1 met the 95% recall target on out-of-fold predictions. Test recall was 88.10%. Reports include an AI disclosure and require student review. Pool C results will be listed after verification.
 
