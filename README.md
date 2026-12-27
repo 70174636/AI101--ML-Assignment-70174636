@@ -43,6 +43,8 @@ python verify.py
 python -m jupyter lab
 ```
 
+For unattended execution use `python execute.py A1 A2 A3 B1 B2 B3 C1 C2 C3` after installation. Choose any subset by ID. Ensure the python3 Jupyter kernel uses the environment above. Each successful run replaces its notebook with executed output. Review locally before committing.
+
 Each linked folder contains one notebook and data/README.md. Run from that folder. Data and weights stay local. Figures are written under figures/ and measured LaTeX table fragments under report/source/. Each notebook exports a task evidence ZIP. Keep separate working directories to avoid mixing outputs. The earlier PDFs in A1, B3 and C3 describe old versions and are unsuitable for the revised workflows.
 
 ## Google Colab

@@ -16,4 +16,3 @@ for task in sys.argv[1:] or ['A1','A2','A3','B1','B2','B3']:
     (folder/'development.txt').write_text(
         'Independent diagnostic only. See README.md at the repository root for scope.\n'+output,
         encoding='utf8')
-
