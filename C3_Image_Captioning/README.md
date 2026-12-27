@@ -1,13 +1,7 @@
-# Task C3 – Image Captioning
+# C3 Image Captioning
 
-This folder contains the implementation of the Image Captioning task using a CNN Encoder and LSTM Decoder.
+Describe Flickr8k images using BLEU against five references.
 
-## Contents
-- Flickr8k dataset preprocessing
-- Image feature extraction
-- CNN Encoder and LSTM Decoder
-- Caption generation
-- Model evaluation using BLEU scores
-- Final report
+Compare ResNet50 and EfficientNet-B0 with LSTM. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](C3_Image_Captioning.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
 
-Notebook and report will be added here.
+Use a fresh GPU runtime. Keep last and best checkpoints on persistent storage. The revised notebook has no verified loss curves, generated text or test scores yet.
