@@ -1,0 +1,75 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\begin{document}
+\title{C1 -- English to Urdu translation}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Translating an English sentence to Urdu involves changes in word order and morphology. The experiment compares a word-level recurrent model with a pretrained translation model. The highest test BLEU was 26.019 for Marian.
+\section{Problem Statement}
+Predict an Urdu sequence from one English sentence. Evaluate identical test pairs with corpus sacreBLEU and character F-score (chrF).
+\section{Dataset Used}
+Helsinki-NLP OPUS-100 contains aligned sentences from multiple parallel corpora. The Hugging Face card lists the licence as unknown. Use the en-ur configuration and preserve the official evaluation splits.
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Training and evaluation data}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Train / validation / test & 50,000 / 2,000 / 2,000 \\
+Source mean / median & 13.86 / 13.0 \\
+Source raw / kept types & 35056 / 8000 \\
+Source test OOV & 0.1396 \\
+Target mean / median & 16.03 / 15.0 \\
+Target raw / kept types & 19634 / 8000 \\
+Target test OOV & 0.0737 \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/length.png}\par\footnotesize Fig. 1. Training lengths before truncation or padding.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+GitHub Actions ran Python 3.11 and PyTorch on a Linux CPU runner. All random seeds were set to 42. For the recurrent model, teacher forcing supplies the previous reference token during training. Padding is excluded from cross-entropy. Each run retains the lowest validation loss. A GRU encodes each source. Luong dot-product attention masks source padding and combines encoder states with the decoder output.
+\subsection{Data Split Approach}
+Training counts after each filter were 753913, 753913, 724408, 719690, 432566, 431132, 431132, respectively for raw, nonempty, unique, length ratio at most three, at most 30 words, Urdu-script target and exclusion of evaluation sources. Sample 50,000 pairs. Keep up to 8,000 word types per language for readable alignments.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Component & Setting & Detail \\\hline
+Embedding & 128 & word level \\
+Hidden size & 256 & one layer \\
+Adam & 0.001 & 48 per batch \\
+Training & 5 epochs max & patience 2 \\
+GRU search & 1 and 4 & beam widths \\
+MarianMT & beam 4 & pretrained \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test comparison}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+System & BLEU & chrF \\\hline
+Greedy & 2.873 & 14.244 \\
+Beam4 & 3.010 & 14.426 \\
+Marian & 26.019 & 43.757 \\
+\hline\end{tabular}\end{center}
+Marian denotes Helsinki-NLP/opus-mt-en-ur with no fine-tuning. The other rows share the same trained GRU checkpoint.
+\clearpage
+\noindent\textbf{C1 / English to Urdu translation}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/GRU-loss.png}\par\footnotesize Fig. 2. Token cross-entropy on training and validation sets.\end{center}
+\subsection{Observed differences}
+GRU training took 1851.1 seconds. The notebook reports source-length bands, ten aligned outputs and attention maps for two examples. Beam search lifted overall BLEU from 2.873 to 3.010. On sources longer than 20 words it fell from 2.347 to 2.081. Marian led the four-beam GRU by 23.009 BLEU. In the Kuwait example both recurrent decoders emitted only unknown tokens, and Marian omitted the location. Two official test pairs repeat the English phrase paper size on both sides. These were kept to preserve the official test set.
+
+\newpage
+\section{Conclusion}
+Marian may have seen related OPUS data during pretraining. Word-level unknown tokens hide distinctions between rare forms. A subword model and an independent corpus would help separate vocabulary coverage from domain overlap.
+\section*{Reproducibility}
+The executed notebook includes the predictions used for illustration, loss curves, device information and full metric table. Tokenisation and decoding settings are fixed for each comparison. Test rankings are descriptive.
+\section*{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\section*{References}
+[1] Zhang et al., Improving Massively Multilingual Neural Machine Translation and Zero-Shot Translation, ACL 2020. OPUS-100. \url{https://huggingface.co/datasets/Helsinki-NLP/opus-100}\par
+\medskip [2] Post, A Call for Clarity in Reporting BLEU Scores, WMT 2018.\par
+\medskip [3] PyTorch, \url{https://pytorch.org}. Experiment notebook and results, \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/C1_English_Urdu_Translation}
+\end{document}
