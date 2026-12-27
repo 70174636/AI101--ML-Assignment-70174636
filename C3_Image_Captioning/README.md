@@ -6,6 +6,8 @@ Describe Flickr8k images using BLEU against five references.
 
 **Models** · ResNet50 and EfficientNet-B0 with LSTM
 
-GPU training and evaluation are pending.
+**Highest observed Corpus BLEU-4** · ResNet50 beam 3 · **0.2044**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_C3_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_C3_Report.tex)
+
+[Training run](https://github.com/70174636/AI101--ML-Assignment-70174636/actions/runs/52089453605)

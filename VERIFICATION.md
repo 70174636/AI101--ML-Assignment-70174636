@@ -25,7 +25,7 @@ The following rows describe code coverage. Pools A and B have saved executions, 
 |C2|20k/1k/1k, compression and novelty, Lead-1, GRU, two T5 epochs, ROUGE, lengths, five examples|Student fact review of 20 summaries and truncation analysis|
 |C3|6,000/1,000/1,091, training vocabulary, CNN cache, merge LSTM, BLEU 1–4, diversity, six examples|Inspect counting, actions, colour and bias|
 
-Pool B compares structured, text and combined inputs on a common test set. Pool C prints hardware and timing and saves loss curves and checkpoints. Hugging Face dataset metadata and both specified text model config endpoints returned HTTP 200. This only verifies endpoint access. Flickr8k access and all deep training remain unverified.
+Pool B compares structured, text and combined inputs on a common test set. Pool C prints hardware and timing and saves loss curves and checkpoints. Hugging Face dataset metadata and both specified text model config endpoints returned HTTP 200. Flickr8k was downloaded successfully. Both frozen CNN backbones and their LSTM decoders were evaluated on 1,091 images.
 
 - [x] A1 through B3 executed from fresh kernels with all 45 code cells saved.
 - [x] Six PDF reports and their source files are linked from the task folders.

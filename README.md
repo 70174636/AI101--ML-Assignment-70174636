@@ -20,13 +20,13 @@ The assignment covers numerical prediction, classification and regression with t
 | [B3 · Clothing Review Ratings](B3_Clothing_Review_Ratings) | Graded | [Open](B3_Clothing_Review_Ratings/B3_notebook.ipynb) | [PDF](B3_Clothing_Review_Ratings/report/70174636_B3_Report.pdf) |
 | [C1 · English to Urdu Translation](C1_English_Urdu_Translation) | Bonus | [Open](C1_English_Urdu_Translation/C1_notebook.ipynb) | Pending |
 | [C2 · News Summarisation](C2_News_Summarisation) | Bonus | [Open](C2_News_Summarisation/C2_notebook.ipynb) | Pending |
-| [C3 · Image Captioning](C3_Image_Captioning) | Graded | [Open](C3_Image_Captioning/C3_notebook.ipynb) | [Original PDF](C3_Image_Captioning/report/70174636_C3_original.pdf) |
+| [C3 · Image Captioning](C3_Image_Captioning) | Graded | [Open](C3_Image_Captioning/C3_notebook.ipynb) | [PDF](C3_Image_Captioning/report/70174636_C3_Report.pdf) |
 
 ## Results
 
-Pool A and B notebooks ran on Python 3.11. Each row gives the held-out result of the model chosen by validation. The task links below open the full comparison tables.
+Experiments used Python 3.11 on GitHub Actions. Pools A and B show test scores for models selected on validation. Pool C lists the highest observed test score for each metric. The task links below open the full comparison tables.
 
-| Task | Selected model | Test metric | Score |
+| Task | Model | Test metric | Score |
 |---|---|---|---|
 | [A1](A1_Breast_Cancer_Diagnosis/report/source/comparison.csv) | Logistic | Malignant F1 | 0.9250 |
 | [A2](A2_Concrete_Strength/report/source/comparison.csv) | Forest engineered | RMSE (MPa) | 4.3589 |
@@ -34,8 +34,9 @@ Pool A and B notebooks ran on Python 3.11. Each row gives the held-out result of
 | [B1](B1_Fake_Job_Postings/report/source/comparison.csv) | SVM balanced | Fraud F1 | 0.8350 |
 | [B2](B2_Wine_Review_Scores/report/source/comparison.csv) | Ridge | MAE (points) | 1.1476 |
 | [B3](B3_Clothing_Review_Ratings/report/source/comparison.csv) | Logistic balanced | Macro F1 | 0.4823 |
+| [C3](C3_Image_Captioning/report/source/comparison.csv) | ResNet50 beam 3 | Corpus BLEU-4 | 0.2044 |
 
-A1 met the 95% recall target on out-of-fold predictions. Test recall was 88.10%. The six reports include an AI disclosure and require student review. Pool C results will be listed after verification.
+A1 met the 95% recall target on out-of-fold predictions. Test recall was 88.10%. Reports include an AI disclosure and require student review. Pool C results will be listed after verification.
 
 ## How to run
 

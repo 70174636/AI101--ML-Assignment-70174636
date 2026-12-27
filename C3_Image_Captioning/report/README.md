@@ -1,5 +1,7 @@
-# C3 · Report
+# C3 report
 
-The revised two-column report is pending. The notebook exports measured LaTeX tables to `source/` for review. The final filename is `70174636_C3_Report.pdf`.
+[PDF](70174636_C3_Report.pdf) · [LaTeX source](source/70174636_C3_Report.tex) · [Results](source/comparison.csv)
 
-[Earlier report PDF](70174636_C3_original.pdf) · This file belongs to the original notebook version.
+Build with pdflatex from the source directory using IEEEtran and the task figures. Student review is required.
+
+[Earlier version](70174636_C3_original.pdf)
