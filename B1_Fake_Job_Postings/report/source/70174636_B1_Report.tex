@@ -1,0 +1,75 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{B1 -- Fraud detection in job postings}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Screening jobs requires a balance between missed scams and false alarms. The validation-selected linear SVM reached fraud F1 of 0.8350 on the test set.
+\section{Problem Statement}
+Estimate whether an advertisement is fraudulent from text, missing fields, flags and categories. Report fraud precision, recall and F1 together with the area under the precision-recall curve.
+\section{Dataset Used}
+EMSCAD, distributed by shivamb on Kaggle. Online advertisements supply title, profile, description, requirements and benefits. Concatenate these fields, normalise punctuation and case, remove blanks and retain one row per cleaned text. This removed 2,131 rows. The source lists CC0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 17,880 to 15,749 \\
+Train / validation / test & 11,025 / 2,362 / 2,362 \\
+Target & 708 fraud, 15,041 genuine \\
+Missingness & Profile missing 18.50 pct. \\
+Features or counts & 84,980 training word types \\
+Mean training length & 2,728.1 characters \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/postings.png}\par\footnotesize Fig. 1. Text lengths, class counts and group fraud rates.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised classification. The mixed pipeline fits training medians and missing indicators, scales numerical features and groups infrequent categories within a 60-category cap. Word TF-IDF uses unigrams and bigrams, sublinear frequency and at most 20,000 features. Each term must occur in three training documents.
+\subsection{Data Split Approach}
+Stratify by fraud. Combine three flags, six categorical fields, missingness indicators and two length measures with word features. Use balanced class weights. Choose a separate threshold by validation fraud F1 for each fitted model. Compare the selected model with the two single-source versions. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Logistic & balanced, C=1 & 0.948 cut \\
+Linear SVM & balanced, C=1 & -0.070 cut \\
+Forest & 80 trees, depth 35 & 0.442 cut \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrr}\hline
+Model & Prec. & Recall & F1 & PR & ROC \\\hline
+Logit (bal.) & 0.748 & 0.783 & 0.765 & 0.817 & 0.977 \\
+SVM (bal.) & 0.860 & 0.811 & 0.835 & 0.883 & 0.980 \\
+Forest (bal.) & 0.717 & 0.623 & 0.667 & 0.775 & 0.978 \\
+structured & 0.405 & 0.481 & 0.440 & 0.416 & 0.909 \\
+text & 0.975 & 0.736 & 0.839 & 0.878 & 0.973 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. PR and ROC are areas under their respective curves.
+\clearpage
+\parttitle{B1 / Fraud detection in job postings}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/SVM balancedPR.png}\par\footnotesize Fig. 2. Precision-recall curve for the combined SVM.\end{center}
+\subsection{Validation and test observations}
+Always predicting genuine gives 95.50 percent accuracy on cleaned data but catches no fraud. Validation F1 was 0.7803 for logistic regression, 0.8186 for the SVM and 0.6900 for the forest. The combined SVM caught 86 of 106 test frauds with 14 false alarms.
+\parttitle{Error analysis and comparisons}
+The text-only SVM recorded higher precision and lower recall than the combined SVM. Structured-only F1 was 0.4397. Positive logistic coefficients included earn (2.244), money (1.985) and data entry (1.861). Ad length also had a positive coefficient (2.329). These terms can appear in genuine vacancies.
+\newpage
+\section{Conclusion}
+Thresholds depend on the cost of manual review. A later sample grouped by employer would help measure whether repeated recruitment templates influence predictions.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] EMSCAD, distributed by shivamb on Kaggle. \url{https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/B1_Fake_Job_Postings}
+\end{document}

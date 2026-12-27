@@ -1,0 +1,39 @@
+name: Build assignment reports
+on:
+  push:
+    branches: [reports-101]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install IEEE conference template and PDF checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-publishers poppler-utils
+      - name: Typeset and check each report
+        run: |
+          for file in */report/source/70174636_*_Report.tex; do
+            (
+              cd "$(dirname "$file")"
+              tex=$(basename "$file")
+              pdf="${tex%.tex}.pdf"
+              pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$tex" > compile.txt || (tail -40 compile.txt; exit 1)
+              pages=$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')
+              echo "$pdf $pages"
+              if [ "$pages" -gt 2 ]; then
+                sed -i '/^\\newpage$/d' "$tex"
+                pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$tex" > compile.txt
+              fi
+              pdftotext "$pdf" - | grep -q 'Disclosure'
+              cp "$pdf" ..
+              git add "$tex" "../$pdf"
+            )
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Compile IEEE reports from executed notebook measurements"
+          git push origin HEAD:refs/heads/pdf-$GITHUB_RUN_ID

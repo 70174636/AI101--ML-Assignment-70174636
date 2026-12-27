@@ -1,0 +1,73 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{A3 -- Dry bean variety recognition}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+A seed sorter must distinguish varieties even when some are uncommon. The validation-selected SVM recorded test macro F1 of 0.9341.
+\section{Problem Statement}
+Predict one of seven cultivars from 16 measurements of a seed image. Macro F1 gives equal weight to all varieties.
+\section{Dataset Used}
+Koklu and Ozkan, Dry Bean Dataset, UCI 602. The measurements capture area, perimeter, axes, compactness and shape factors from grain images. The notebook discarded 68 duplicate rows. The source lists CC BY 4.0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 13,611 to 13,543 \\
+Train / validation / test & 9,480 / 2,031 / 2,032 \\
+Target & 7 classes, 16 measurements \\
+Missingness & No missing values \\
+Features or counts & Raw Bombay 522, Dermason 3,546 \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/projection.png}\par\footnotesize Fig. 1. Training correlations and a two-component PCA projection.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised classification. The numerical pipeline compares the same held-out observations across models. Settings were chosen on training folds or validation before final scoring.
+\subsection{Data Split Approach}
+Stratify the 70/15/15 partitions. Standardise using training statistics. Compare linear boundaries, a radial kernel and a forest. Rank training features by ANOVA. Fit PCA on training data and evaluate the chosen classifier at four dimensions on validation. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Logistic weights & none, balanced & none \\
+RBF C & 1, 10 & 1 \\
+Forest depth & 12, unlimited & 12 \\
+PCA study & 2, 4, 8, 16 & 8 at 98 pct. \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrr}\hline
+Model & Accuracy & Macro-F1 & Weighted-F1 \\\hline
+Logit & 0.922 & 0.935 & 0.922 \\
+SVM & 0.921 & 0.934 & 0.921 \\
+Forest & 0.918 & 0.932 & 0.918 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. Macro-F1 weights each class equally.
+\clearpage
+\parttitle{A3 / Dry bean variety recognition}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/dimension.png}\par\footnotesize Fig. 2. Validation macro F1 by retained dimension.\end{center}
+\subsection{Validation and test observations}
+Unweighted logistic regression gave validation accuracy 0.9202 and macro F1 0.9302. Balanced weights gave 0.9158 and 0.9283 respectively. At 2, 4, 8 and 16 components, SVM validation macro F1 was 0.8740, 0.8994, 0.9386 and 0.9386.
+\parttitle{Error analysis and comparisons}
+Eight components were the first tested setting within two percent of the full score. The test confusion matrix recorded 42 Dermason seeds labelled Sira and 40 Sira seeds labelled Dermason. The next pair, Dermason labelled Seker, accounted for nine cases.
+\newpage
+\section{Conclusion}
+The linear and kernel models had similar test macro F1. A separate harvest would help measure sensitivity to changes in seed size and imaging conditions.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] Koklu and Ozkan, Dry Bean Dataset, UCI 602. \url{https://archive.ics.uci.edu/dataset/602/}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/A3_Dry_Bean_Varieties}
+\end{document}

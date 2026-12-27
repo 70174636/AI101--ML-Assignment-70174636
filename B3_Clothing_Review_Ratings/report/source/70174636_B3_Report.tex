@@ -1,0 +1,79 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{B3 -- Clothing review star ratings}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Retailers may want to flag dissatisfied customers from review text. Balanced logistic regression had the highest validation macro F1 and scored 0.4823 on held-out five-star labels.
+\section{Problem Statement}
+Predict one through five stars. Macro F1 treats rare and common labels equally. Ordinal MAE counts the distance between the predicted and actual number of stars.
+\section{Dataset Used}
+Women's E-Commerce Clothing Reviews, nicapotato on Kaggle. Anonymised customer records provide title, review, age, feedback and product groups. Remove blank reviews and repeated cleaned title-review pairs. This removed 851 records. Exclude Recommended IND because customers supply it with their rating. The source lists CC0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 23,486 to 22,635 \\
+Train / validation / test & 15,847 / 3,394 / 3,394 \\
+Target & 821 one-star, 12,534 five-star \\
+Missingness & Review missing 3.60 pct. \\
+Features or counts & 12,650 training word types \\
+Mean training length & 316.5 characters \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/ratings.png}\par\footnotesize Fig. 1. Rating counts, review lengths, age and department.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised classification. The mixed pipeline fits training medians and missing indicators, scales numerical features and groups infrequent categories within a 60-category cap. Word TF-IDF uses unigrams and bigrams, sublinear frequency and at most 20,000 features. Each term must occur in three training documents.
+\subsection{Data Split Approach}
+Stratify by star rating. Add age, log of one plus positive feedback, review length, division, department and class. Compare both weight settings for each classifier. Refit the winner with 1--2 grouped as negative, 3 neutral and 4--5 positive. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Logistic C & 1, both weights & balanced \\
+Linear SVM C & 1, both weights & both shown \\
+Forest & 80 trees, depth 35 & both shown \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\hline
+Model & Acc. & Macro-F1 & Wtd-F1 & MAE \\\hline
+Logit & 0.663 & 0.438 & 0.630 & 0.440 \\
+SVM & 0.643 & 0.432 & 0.624 & 0.457 \\
+Forest & 0.577 & 0.206 & 0.447 & 0.741 \\
+Logit (bal.) & 0.638 & 0.482 & 0.647 & 0.450 \\
+SVM (bal.) & 0.640 & 0.448 & 0.636 & 0.456 \\
+Forest (bal.) & 0.619 & 0.388 & 0.575 & 0.544 \\
+structured & 0.287 & 0.213 & 0.328 & 1.450 \\
+text & 0.638 & 0.477 & 0.648 & 0.451 \\
+Sentiment & 0.812 & 0.649 & 0.825 & 0.210 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. The sentiment row is a separate three-class task.
+\clearpage
+\parttitle{B3 / Clothing review star ratings}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/Logistic balanced.png}\par\footnotesize Fig. 2. Five-class confusion matrix for the selected model.\end{center}
+\subsection{Validation and test observations}
+Balanced logistic regression recorded validation macro F1 of 0.4892. In the test matrix, 319 five-star reviews received four stars and 195 four-star reviews received five. There were also 130 four-star reviews assigned three. The notebook prints four individual errors for inspection.
+\parttitle{Error analysis and comparisons}
+The combined model gained 0.0052 macro F1 over text alone. The three-way model reached 0.6486 macro F1. Combining adjacent labels removes the four-versus-five distinction. Its MAE measures category steps rather than stars.
+\newpage
+\section{Conclusion}
+Five labels retain detail while three categories support broad sentiment triage. Future work should test an ordinal loss and exclude feedback counts if prediction must occur at posting time.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] Women's E-Commerce Clothing Reviews, nicapotato on Kaggle. \url{https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/B3_Clothing_Review_Ratings}
+\end{document}

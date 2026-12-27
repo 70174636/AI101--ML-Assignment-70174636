@@ -1,0 +1,75 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{A1 -- Breast cancer diagnosis}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Distinguishing a malignant sample from a benign one matters because a false negative misses a case. The classifier selected by five-fold F1 was logistic regression.
+\section{Problem Statement}
+Predict a binary label from 30 real-valued nucleus measurements. Malignant is class 1. The threshold study targets at least 0.95 recall on out-of-fold training predictions.
+\section{Dataset Used}
+Wolberg et al., Wisconsin Diagnostic Breast Cancer, UCI 17. Digitised fine-needle aspirate images provide the mean, standard error and worst value of ten shape and texture measurements. No rows were removed. The source lists CC BY 4.0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 569 to 569 \\
+Train / validation / test & 455 / 5 folds / 114 \\
+Target & 212 malignant, 357 benign \\
+Missingness & No missing values \\
+Features or counts & 30 numerical inputs \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/correlations.png}\par\footnotesize Fig. 1. Class counts and correlated size measurements.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised classification. The numerical pipeline compares the same held-out observations across models. Settings were chosen on training folds or validation before final scoring.
+\subsection{Data Split Approach}
+Stratify by diagnosis. Fit the scaler separately in each training fold for the linear and kernel models. A forest can represent interactions without scaling. Refit the selected model on a reduced feature set after excluding training correlations above 0.95 in absolute value. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Logistic C  & 0.1, 1, 10 & 1 \\
+RBF C  & 1, 10 & 1 \\
+RBF gamma & scale, 0.01 & 0.01 \\
+Forest depth & 5, unlimited & unlimited \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\hline
+Model & Prec. & Recall & F1 & AUC \\\hline
+Logit & 0.974 & 0.881 & 0.925 & 0.991 \\
+Cut 0.49 & 0.974 & 0.881 & 0.925 & 0.991 \\
+SVM & 0.950 & 0.905 & 0.927 & 0.992 \\
+Forest & 0.929 & 0.929 & 0.929 & 0.980 \\
+Reduced & 1.000 & 0.929 & 0.963 & 0.993 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. The reduced row uses the training correlation filter.
+\clearpage
+\parttitle{A1 / Breast cancer diagnosis}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/Logistic.png}\par\footnotesize Fig. 2. Held-out logistic predictions. Label 1 is malignant.\end{center}
+\subsection{Validation and test observations}
+Mean training F1 and standard deviation were 0.9733 (0.0143) for logistic regression, 0.9728 (0.0150) for the radial SVM and 0.9543 (0.0206) for the forest. All three had test accuracy 0.9474. Their false negative counts were five, four and three respectively.
+\parttitle{Error analysis and comparisons}
+At 0.49 the out-of-fold recall was 0.9647. Test recall was 0.8810 with five false negatives and one false positive. Moving from 0.50 cost zero test precision and changed no decisions. The 0.95 test target was missed. The reduced model recorded three misses and no false positives. Worst area ranked first in forest importance (0.1614).
+\newpage
+\section{Conclusion}
+The held-out sample contains only 42 malignant cases. The threshold requires independent evaluation on additional cases before any practical use.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] Wolberg et al., Wisconsin Diagnostic Breast Cancer, UCI 17. \url{https://archive.ics.uci.edu/dataset/17/}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/A1_Breast_Cancer_Diagnosis}
+\end{document}

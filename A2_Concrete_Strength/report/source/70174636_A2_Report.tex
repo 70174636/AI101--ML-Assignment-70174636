@@ -1,0 +1,77 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{A2 -- Concrete compressive strength}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Laboratory strength testing takes time. A model trained on a concrete mix and its curing age can estimate strength in MPa. The engineered forest had the lowest training cross-validation error.
+\section{Problem Statement}
+Predict a continuous measurement from seven material quantities and age. RMSE penalises large deviations. MAE is the average absolute error in MPa.
+\section{Dataset Used}
+I-Cheng Yeh, Concrete Compressive Strength, UCI 165. Laboratory records describe cement, slag, fly ash, water, plasticiser and both aggregate sizes in kilograms per cubic metre. Removing 25 exact repeats left 1,005 observations. The source lists CC BY 4.0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 1,030 to 1,005 \\
+Train / validation / test & 804 / 5 folds / 201 \\
+Target & Strength in MPa \\
+Missingness & No missing values \\
+Features or counts & 8 raw, 10 engineered \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/mix.png}\par\footnotesize Fig. 1. Strength against curing age and water per unit cement.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised regression. The numerical pipeline compares the same held-out observations across models. Settings were chosen on training folds or validation before final scoring.
+\subsection{Data Split Approach}
+Use a seeded shuffle and the same five training folds for every comparison. Compare an additive linear baseline with regularised polynomial interactions and a forest. Add water divided by cement and log age. Fit scaling and the polynomial expansion inside the pipeline. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Linear & ordinary least squares & fixed \\
+Ridge degree & 2, 3 & 3 \\
+Ridge penalty & 1, 10 & 10 \\
+Forest depth & 10, unlimited & unlimited \\
+Trees & 80, 150 & 150 \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrr}\hline
+Model & MAE & RMSE & R2 \\\hline
+Linear raw & 7.951 & 10.255 & 0.593 \\
+Linear + features & 5.196 & 6.524 & 0.835 \\
+Poly. raw & 4.331 & 5.566 & 0.880 \\
+Poly. + features & 3.325 & 4.433 & 0.924 \\
+Forest raw & 3.215 & 4.117 & 0.934 \\
+Forest + features & 3.335 & 4.359 & 0.926 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. Raw and augmented fits use identical folds.
+\clearpage
+\parttitle{A2 / Concrete compressive strength}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/errors.png}\par\footnotesize Fig. 2. Observed and predicted strength and residuals in MPa.\end{center}
+\subsection{Validation and test observations}
+Five-fold RMSE (standard deviation) for raw and engineered inputs was 10.448 (0.546) and 7.090 (0.246) for linear regression, 6.698 (0.255) and 5.442 (0.397) for Ridge, and 5.378 (0.185) and 5.338 (0.319) for the forest.
+\parttitle{Error analysis and comparisons}
+The raw forest recorded the lowest test RMSE. The validation-selected forest assigned importance 0.344 to the water ratio and 0.202 to log age. Its largest absolute error was 12.604 MPa for a 14-day sample with measured strength 17.837 MPa and prediction 30.441 MPa.
+\newpage
+\section{Conclusion}
+The linear model assumes constant marginal effects. Age-dependent gains and mix interactions merit separate checks. A split by mix design would test generalisation to new recipes.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] I-Cheng Yeh, Concrete Compressive Strength, UCI 165. \url{https://archive.ics.uci.edu/dataset/165/}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/A2_Concrete_Strength}
+\end{document}

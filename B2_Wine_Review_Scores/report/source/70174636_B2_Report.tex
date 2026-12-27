@@ -1,0 +1,77 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\newcommand{\parttitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\begin{document}
+\title{B2 -- Wine critic score prediction}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+A critic gives both a tasting note and a score. The lowest validation MAE came from Ridge regression, with test MAE of 1.148 points.
+\section{Problem Statement}
+Predict Wine Enthusiast points on the 80 to 100 scale. Compare absolute and squared errors and measure performance separately in four score ranges.
+\section{Dataset Used}
+Wine Enthusiast reviews distributed by zynicide on Kaggle, 130k v2 CSV. Normalise the descriptions, drop empty notes and deduplicate before splitting. This removed 10,030 rows. Identical notes in training and testing could otherwise reward memorisation. The source lists CC BY-NC-SA 4.0 [1].
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Dataset summary}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Raw to retained & 129,971 to 119,941 \\
+Train / validation / test & 95,952 / 11,994 / 11,995 \\
+Target & 80 to 100 points \\
+Missingness & Price missing 6.92 pct. \\
+Features or counts & 28,878 training word types \\
+Mean training length & 236.5 characters \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/reviews.png}\par\footnotesize Fig. 1. Score, price, origin, variety and tasting-note distributions.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised regression. The mixed pipeline fits training medians and missing indicators, scales numerical features and groups infrequent categories within a 60-category cap. Word TF-IDF uses unigrams and bigrams, sublinear frequency and at most 20,000 features. Each term must occur in three training documents.
+\subsection{Data Split Approach}
+Hold out ten percent each for validation and testing. Use log price, a missing-price flag, country, province, variety, winery and taster. Compare the training mean, regularised sparse linear regression, stochastic gradient descent and boosted trees. Use validation MAE for selection. The random seed was 42.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Parameter settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Parameter & Candidates or setting & Used \\\hline
+Baseline & training mean & fixed \\
+Ridge & alpha 2 & LSQR \\
+SGD & adaptive rate & 0.005 \\
+LightGBM & 180 trees & 31 leaves \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test results}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\hline
+Model & MAE & MSE & RMSE & R2 \\\hline
+Mean & 2.525 & 9.526 & 3.086 & -0.000 \\
+Ridge & 1.148 & 2.130 & 1.459 & 0.776 \\
+SGD & 1.232 & 2.468 & 1.571 & 0.741 \\
+LightGBM & 1.214 & 2.412 & 1.553 & 0.747 \\
+structured & 1.839 & 5.364 & 2.316 & 0.437 \\
+text & 1.289 & 2.681 & 1.637 & 0.719 \\
+\hline\end{tabular}\end{center}
+\noindent Values are rounded to three decimals. MAE and RMSE are in score points.
+\clearpage
+\parttitle{B2 / Wine critic score prediction}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/residual.png}\par\footnotesize Fig. 2. Residual points against the Ridge predictions.\end{center}
+\subsection{Validation and test observations}
+Combined Ridge reduced MAE by 0.6912 points relative to metadata alone and by 0.1411 relative to text alone. Log price and points had correlation 0.6177. Positive word coefficients included stunning (5.716) and rich (5.602). Negative ones included lacks (-5.908) and sour (-4.881).
+\parttitle{Error analysis and comparisons}
+For 80--84, 85--89, 90--94 and 95--100 points the MAEs were 1.479, 1.012, 1.211 and 1.880. Shrinking coefficients towards zero can bring extreme predictions closer to the overall mean. The deduplication rule can also discard different wines sharing a note.
+\newpage
+\section{Conclusion}
+Future validation should hold out entire wineries and compare errors by score band. A score predicted from a published note does not represent a blind tasting.
+\parttitle{Reproducibility}
+The accompanying notebook contains the fitted comparisons, plots and diagnostic outputs. The run used Python 3.11 on a Linux CPU runner. Table III comes from the notebook export \texttt{comparison.csv}. Full precision is retained in that file.
+\parttitle{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\parttitle{References}
+\noindent [1] Wine Enthusiast reviews distributed by zynicide on Kaggle, 130k v2 CSV. \url{https://www.kaggle.com/datasets/zynicide/wine-reviews}\par
+\medskip\noindent [2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.\par
+\medskip\noindent [3] Experiment code and outputs. \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/B2_Wine_Review_Scores}
+\end{document}
