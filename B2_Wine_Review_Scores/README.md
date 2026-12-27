@@ -6,6 +6,8 @@ Estimate Wine Enthusiast points from tasting notes, price and origin using MAE.
 
 **Models** · Mean, Ridge, SGD, LightGBM
 
-[Preliminary result](development.txt) · Sample mean MAE 2.4443
+**Validation selection** · Ridge · test MAE (points) **1.1476**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_B2_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_B2_Report.tex)
+
+[Independent preliminary check](development.txt) · [Experiment notes](../RUNS.md)

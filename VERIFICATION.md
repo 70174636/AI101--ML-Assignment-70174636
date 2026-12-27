@@ -11,7 +11,7 @@ The reference documents are Assignment_ML_Three_Data_Modalities.pdf, pages 5–2
 
 ## Implementation checklist
 
-The following rows describe code coverage. Every row still requires a complete saved run, review of errors and an individual report.
+The following rows describe code coverage. Pools A and B have saved executions, figures and report drafts. The last column identifies points for personal review.
 
 |ID|Implemented checks and comparisons|Evidence needed|
 |---|---|---|
@@ -26,6 +26,9 @@ The following rows describe code coverage. Every row still requires a complete s
 |C3|6,000/1,000/1,091, training vocabulary, CNN cache, merge LSTM, BLEU 1–4, diversity, six examples|Inspect counting, actions, colour and bias|
 
 Pool B compares structured, text and combined inputs on a common test set. Pool C prints hardware and timing and saves loss curves and checkpoints. Hugging Face dataset metadata and both specified text model config endpoints returned HTTP 200. This only verifies endpoint access. Flickr8k access and all deep training remain unverified.
+
+- [x] A1 through B3 executed from fresh kernels with all 45 code cells saved.
+- [x] Six PDF reports and their source files are linked from the task folders.
 
 ## Common requirements and release gates
 

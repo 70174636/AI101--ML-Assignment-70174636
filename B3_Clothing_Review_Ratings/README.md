@@ -6,6 +6,8 @@ Predict stars from review language and metadata using macro F1. Recommended IND 
 
 **Models** · Logistic, linear SVM, forest
 
-[Preliminary result](development.txt) · NB validation macro F1 0.3971
+**Validation selection** · Logistic balanced · test Macro F1 **0.4823**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_B3_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_B3_Report.tex)
+
+[Independent preliminary check](development.txt) · [Experiment notes](../RUNS.md)

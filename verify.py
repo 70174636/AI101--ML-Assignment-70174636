@@ -43,7 +43,7 @@ for folder in tasks:
 for path in Path().rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8-sig')):
         if not link.startswith(('http','#')):
-            assert (path.parent/link).exists(),(path,link)
+            assert (path.parent/link.strip('<>')).exists(),(path,link)
 print('Static checks passed. Evidence gaps:',len(missing))
 if '--submission' in sys.argv and missing:
     raise SystemExit(', '.join(missing))

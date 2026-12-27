@@ -1,5 +1,14 @@
-# B3 · Figures
+# B3 figures
 
-Ratings by department, review lengths and confusion matrices. The notebook saves the plots here during execution.
+Ratings by department, review lengths and confusion matrices.
 
-[Earlier figures PDF](B3_original.pdf) · This file belongs to the original notebook version.
+- [Forest balanced](<Forest balanced.png>)
+- [Forest None](<Forest None.png>)
+- [Logistic balanced](<Logistic balanced.png>)
+- [Logistic None](<Logistic None.png>)
+- [ratings](<ratings.png>)
+- [Sentiment](<Sentiment.png>)
+- [structured](<structured.png>)
+- [SVM balanced](<SVM balanced.png>)
+- [SVM None](<SVM None.png>)
+- [text](<text.png>)

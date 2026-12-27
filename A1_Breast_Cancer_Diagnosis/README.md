@@ -6,6 +6,8 @@ Classify Wisconsin nuclei as malignant or benign from 30 measurements. Missed ma
 
 **Models** · Logistic, RBF SVM, forest
 
-[Preliminary result](development.txt) · Logistic CV F1 0.9703
+**Validation selection** · Logistic · test Malignant F1 **0.9250**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_A1_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_A1_Report.tex)
+
+[Independent preliminary check](development.txt) · [Experiment notes](../RUNS.md)

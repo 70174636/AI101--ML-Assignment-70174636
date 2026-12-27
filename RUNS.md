@@ -1,8 +1,14 @@
 # Experiments and reproducibility
 
-## What actually ran
+## Full runs
 
-All scores below come from separate Python checks. They cannot establish the best model or substitute for the final test tables. The full notebooks have no new saved runs.
+[Pool A and B execution](https://github.com/70174636/AI101--ML-Assignment-70174636/actions/runs/52089292985) used separate Python 3.11 kernels. The six comparison tables use full datasets after cleaning. Notebook outputs include fold and validation scores, model settings, errors and test results.
+
+## Preliminary diagnostics
+
+
+
+All scores below come from separate Python checks. They cannot establish the best model or substitute for the final test tables. The full runs supersede these diagnostic checks.
 
 - A1 used the [scikit-learn Wisconsin CSV](https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.6.1/sklearn/datasets/data/breast_cancer.csv). Standardised logistic gradient descent on 455 training rows gave malignant F1 0.970295 ± 0.020614 in five folds. The remaining 114 rows were held out.
 - A2 used the UCI XLS. Removing 25 duplicates left 1,005 examples. Raw linear regression on 804 training rows yielded five-fold RMSE 10.448288 ± 0.546057 MPa. The remaining 201 rows were held out.

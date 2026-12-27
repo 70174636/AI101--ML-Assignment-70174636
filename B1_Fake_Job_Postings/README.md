@@ -6,6 +6,8 @@ Detect rare EMSCAD fraud from ad text and metadata using fraud F1.
 
 **Models** · Logistic, linear SVM, forest
 
-[Preliminary result](development.txt) · NB validation F1 0.4691
+**Validation selection** · SVM balanced · test Fraud F1 **0.8350**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_B1_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_B1_Report.tex)
+
+[Independent preliminary check](development.txt) · [Experiment notes](../RUNS.md)

@@ -1,3 +1,5 @@
-# A2 · Report
+# A2 report
 
-The revised two-column report is pending. The notebook exports measured LaTeX tables to `source/` for review. The final filename is `70174636_A2_Report.pdf`.
+[PDF](70174636_A2_Report.pdf) · [LaTeX source](source/70174636_A2_Report.tex) · [Results](source/comparison.csv)
+
+Build with pdflatex from the source directory using IEEEtran and the task figures. Student review is required.

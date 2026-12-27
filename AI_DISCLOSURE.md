@@ -1,7 +1,7 @@
-# AI use disclosure · working draft
+# AI use disclosure
+
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
 
 The original disclosure at commit 58fef26 records ChatGPT (GPT-6) assistance with concepts, coding, debugging, documentation and report preparation.
 
-For A1–C3, OpenAI Codex (GPT-6) audited the earlier files and substantially generated or revised every notebook section, data access instructions, model and evaluation code, evidence exports, dependency lists, tests, audit and repository documentation. Codex ran static checks and separate development experiments as described in README.md. These checks do not establish that the revised notebooks execute end to end.
-
-Fiza Nadeem has yet to confirm personal execution, verification, interpretation and understanding of this revision. The instructor requires a matching disclosure in each report. The personal responsibility declaration must be completed by the student after verification. No student attestation is made here.
+The revision substantially involved Codex in all nine notebooks, data access, evaluation and reporting code, repository documentation and PDF preparation. The six completed Pool A and B runs used separate Python 3.11 kernels. The student has yet to confirm the personal responsibility statement required by the course.

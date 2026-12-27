@@ -12,19 +12,30 @@ The assignment covers numerical prediction, classification and regression with t
 
 | Task | Selection | Notebook | Report |
 |---|---|---|---|
-| [A1 · Breast Cancer Diagnosis](A1_Breast_Cancer_Diagnosis) | Graded | [Open](A1_Breast_Cancer_Diagnosis/A1_notebook.ipynb) | [Original PDF](A1_Breast_Cancer_Diagnosis/report/70174636_A1_original.pdf) |
-| [A2 · Concrete Strength](A2_Concrete_Strength) | Bonus | [Open](A2_Concrete_Strength/A2_notebook.ipynb) | Pending |
-| [A3 · Dry Bean Varieties](A3_Dry_Bean_Varieties) | Bonus | [Open](A3_Dry_Bean_Varieties/A3_notebook.ipynb) | Pending |
-| [B1 · Fake Job Postings](B1_Fake_Job_Postings) | Bonus | [Open](B1_Fake_Job_Postings/B1_notebook.ipynb) | Pending |
-| [B2 · Wine Review Scores](B2_Wine_Review_Scores) | Bonus | [Open](B2_Wine_Review_Scores/B2_notebook.ipynb) | Pending |
-| [B3 · Clothing Review Ratings](B3_Clothing_Review_Ratings) | Graded | [Open](B3_Clothing_Review_Ratings/B3_notebook.ipynb) | [Original PDF](B3_Clothing_Review_Ratings/report/70174636_B3_original.pdf) |
+| [A1 · Breast Cancer Diagnosis](A1_Breast_Cancer_Diagnosis) | Graded | [Open](A1_Breast_Cancer_Diagnosis/A1_notebook.ipynb) | [PDF](A1_Breast_Cancer_Diagnosis/report/70174636_A1_Report.pdf) |
+| [A2 · Concrete Strength](A2_Concrete_Strength) | Bonus | [Open](A2_Concrete_Strength/A2_notebook.ipynb) | [PDF](A2_Concrete_Strength/report/70174636_A2_Report.pdf) |
+| [A3 · Dry Bean Varieties](A3_Dry_Bean_Varieties) | Bonus | [Open](A3_Dry_Bean_Varieties/A3_notebook.ipynb) | [PDF](A3_Dry_Bean_Varieties/report/70174636_A3_Report.pdf) |
+| [B1 · Fake Job Postings](B1_Fake_Job_Postings) | Bonus | [Open](B1_Fake_Job_Postings/B1_notebook.ipynb) | [PDF](B1_Fake_Job_Postings/report/70174636_B1_Report.pdf) |
+| [B2 · Wine Review Scores](B2_Wine_Review_Scores) | Bonus | [Open](B2_Wine_Review_Scores/B2_notebook.ipynb) | [PDF](B2_Wine_Review_Scores/report/70174636_B2_Report.pdf) |
+| [B3 · Clothing Review Ratings](B3_Clothing_Review_Ratings) | Graded | [Open](B3_Clothing_Review_Ratings/B3_notebook.ipynb) | [PDF](B3_Clothing_Review_Ratings/report/70174636_B3_Report.pdf) |
 | [C1 · English to Urdu Translation](C1_English_Urdu_Translation) | Bonus | [Open](C1_English_Urdu_Translation/C1_notebook.ipynb) | Pending |
 | [C2 · News Summarisation](C2_News_Summarisation) | Bonus | [Open](C2_News_Summarisation/C2_notebook.ipynb) | Pending |
 | [C3 · Image Captioning](C3_Image_Captioning) | Graded | [Open](C3_Image_Captioning/C3_notebook.ipynb) | [Original PDF](C3_Image_Captioning/report/70174636_C3_original.pdf) |
 
 ## Results
 
-The three linked PDFs cover earlier notebook versions. Revised reports and full test comparisons are pending. [Experiment notes](RUNS.md) give the sample sizes, preliminary results for Pools A and B, and details of the remaining runs.
+Pool A and B notebooks ran on Python 3.11. Each row gives the held-out result of the model chosen by validation. The task links below open the full comparison tables.
+
+| Task | Selected model | Test metric | Score |
+|---|---|---|---|
+| [A1](A1_Breast_Cancer_Diagnosis/report/source/comparison.csv) | Logistic | Malignant F1 | 0.9250 |
+| [A2](A2_Concrete_Strength/report/source/comparison.csv) | Forest engineered | RMSE (MPa) | 4.3589 |
+| [A3](A3_Dry_Bean_Varieties/report/source/comparison.csv) | SVM | Macro F1 | 0.9341 |
+| [B1](B1_Fake_Job_Postings/report/source/comparison.csv) | SVM balanced | Fraud F1 | 0.8350 |
+| [B2](B2_Wine_Review_Scores/report/source/comparison.csv) | Ridge | MAE (points) | 1.1476 |
+| [B3](B3_Clothing_Review_Ratings/report/source/comparison.csv) | Logistic balanced | Macro F1 | 0.4823 |
+
+A1 met the 95% recall target on out-of-fold predictions. Test recall was 88.10%. The six reports include an AI disclosure and require student review. Pool C results will be listed after verification.
 
 ## How to run
 

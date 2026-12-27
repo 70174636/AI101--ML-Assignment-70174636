@@ -6,6 +6,8 @@ Estimate compressive strength in MPa from mix and age using RMSE.
 
 **Models** · Linear, polynomial Ridge, forest
 
-[Preliminary result](development.txt) · Linear CV RMSE 10.4483 MPa
+**Validation selection** · Forest engineered · test RMSE (MPa) **4.3589**
 
-Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
+[Two-page report](report/70174636_A2_Report.pdf) · [Test table](report/source/comparison.csv) · [LaTeX](report/source/70174636_A2_Report.tex)
+
+[Independent preliminary check](development.txt) · [Experiment notes](../RUNS.md)

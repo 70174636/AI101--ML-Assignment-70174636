@@ -1,5 +1,14 @@
-# A1 · Figures
+# A1 figures
 
-Class balance and correlation heatmap, ROC curves and confusion matrices. The notebook saves the plots here during execution.
+Class balance and correlation heatmap, ROC curves and confusion matrices.
 
-[Earlier figures PDF](A1_original.pdf) · This file belongs to the original notebook version.
+- [correlations](<correlations.png>)
+- [Forest](<Forest.png>)
+- [ForestROC](<ForestROC.png>)
+- [Logistic](<Logistic.png>)
+- [LogisticROC](<LogisticROC.png>)
+- [Recall threshold](<Recall threshold.png>)
+- [Reduced](<Reduced.png>)
+- [ReducedROC](<ReducedROC.png>)
+- [SVM](<SVM.png>)
+- [SVMROC](<SVMROC.png>)

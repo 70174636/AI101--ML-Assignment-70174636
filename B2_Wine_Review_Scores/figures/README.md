@@ -1,3 +1,6 @@
-# B2 · Figures
+# B2 figures
 
-Price and review distributions, prediction residuals. The notebook saves the plots here during execution.
+Price and review distributions, prediction residuals.
+
+- [residual](<residual.png>)
+- [reviews](<reviews.png>)
