@@ -1,4 +1,4 @@
-name: Run sequence experiments
+name: Run XSum on CPU
 on:
   push:
     branches: [sequence-101]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [C1, C2, C3]
+        task: [C2]
     env:
       TASK: ${{ matrix.task }}
       OPENBLAS_NUM_THREADS: 1
@@ -32,6 +32,12 @@ jobs:
           python -m pip install -q -r /tmp/cpu.txt transformers==4.55.4
           python -m ipykernel install --user --name python3
       - run: python execute.py "$TASK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-notes
+          retention-days: 1
+          path: C2_News_Summarisation/stage.json
       - uses: actions/upload-artifact@v4
         with:
           name: output-${{ matrix.task }}
@@ -54,7 +60,7 @@ jobs:
           path: outputs
       - name: Save completed runs for review
         run: |
-          for task in C1 C2 C3; do
+          for task in C2; do
             src="outputs/output-$task"
             [ -d "$src" ] || continue
             dest=$(echo "$task"_*/)

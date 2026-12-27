@@ -23,6 +23,10 @@ for task in dict.fromkeys(args.tasks):
                 cell.execution_count = None
         client = NotebookClient(notebook, kernel_name='python3', timeout=None,
                                 resources={'metadata': {'path': str(folder)}})
+        def save_stage(cell,cell_index,**kwargs):
+            print('Executed cell',cell_index,flush=True)
+            nbformat.write(notebook,folder/'stage.json')
+        client.on_cell_executed=save_stage
         client.execute()
         nbformat.validate(notebook)
         if not (folder / f'{task}-evidence.zip').exists():
