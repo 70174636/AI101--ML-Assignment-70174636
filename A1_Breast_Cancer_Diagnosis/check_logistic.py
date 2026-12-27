@@ -6,7 +6,7 @@ def stratified(labels,fraction):
         groups.setdefault(label,[]).append(i)
     rng=random.Random(42)
     train,valid,test=[],[],[]
-    for indices in groups.values():
+    for label,indices in groups.items():
         rng.shuffle(indices)
         n=math.ceil(len(indices)*fraction) if label==0 else round(len(indices)*fraction)
         test.extend(indices[:n])
