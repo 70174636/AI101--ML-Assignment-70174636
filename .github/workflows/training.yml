@@ -1,23 +1,23 @@
-name: Run numerical and mixed experiments
+name: Run sequence experiments
 on:
   push:
-    branches: [training-101]
+    branches: [sequence-101]
     paths: ['.github/workflows/training.yml', '**/*.ipynb']
 permissions:
   contents: read
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        task: [A1, A2, A3, B1, B2, B3]
+        task: [C1, C2, C3]
     env:
       TASK: ${{ matrix.task }}
       OPENBLAS_NUM_THREADS: 1
-      OMP_NUM_THREADS: 2
-      MKL_NUM_THREADS: 1
+      OMP_NUM_THREADS: 4
+      MKL_NUM_THREADS: 4
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,8 +27,9 @@ jobs:
           python-version: '3.11'
       - name: Install CPU dependencies
         run: |
-          grep -Ev '^(torch|datasets|transformers|sentencepiece|sacremoses|sacrebleu|rouge-score|nltk|jupyterlab|nbconvert)' requirements.txt > /tmp/cpu.txt
-          python -m pip install -q -r /tmp/cpu.txt
+          python -m pip install -q torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+          grep -Ev '^(torch|jupyterlab|nbconvert|transformers)' requirements.txt > /tmp/cpu.txt
+          python -m pip install -q -r /tmp/cpu.txt transformers==4.55.4
           python -m ipykernel install --user --name python3
       - run: python execute.py "$TASK"
       - uses: actions/upload-artifact@v4
@@ -41,19 +42,19 @@ jobs:
             ${{ matrix.task }}_*/report/source/metrics*.tex
             ${{ matrix.task }}_*/report/source/comparison.csv
   collect:
-    if: always() && !cancelled()
     needs: run
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: outputs
-      - name: Save successful runs for review
+      - name: Save completed runs for review
         run: |
-          for task in A1 A2 A3 B1 B2 B3; do
+          for task in C1 C2 C3; do
             src="outputs/output-$task"
             [ -d "$src" ] || continue
             dest=$(echo "$task"_*/)
@@ -65,5 +66,5 @@ jobs:
           git diff --cached --quiet && exit 1
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Save executed notebooks and comparison tables for review"
+          git commit -m "Save completed sequence experiments for review"
           git push origin HEAD:refs/heads/results-$GITHUB_RUN_ID
