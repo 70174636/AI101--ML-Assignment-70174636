@@ -1,0 +1,79 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\begin{document}
+\title{C2 -- One-sentence news summarisation}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+BBC articles often distribute the main facts across several paragraphs. This comparison measures how much of the reference summary is recovered by copying the lead or generating a new sentence. The highest test rougeL was 0.158 for T5.
+\section{Problem Statement}
+Generate one sentence from a news document. Compute mean ROUGE-1, ROUGE-2 and ROUGE-L F1 using stemming. Report generated length in words.
+\section{Dataset Used}
+EdinburghNLP XSum contains BBC news documents and journalist-written summaries. Its Hugging Face card marks the licence as unknown. Reject blanks and repeated articles while sampling official splits separately.
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Training and evaluation data}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Train / validation / test & 20,000 / 1,000 / 1,000 \\
+Source mean / median & 370.02 / 295.0 \\
+Source raw / kept types & 278129 / 5000 \\
+Source test OOV & 0.2090 \\
+Target mean / median & 21.11 / 21.0 \\
+Target raw / kept types & 43857 / 5000 \\
+Target test OOV & 0.1831 \\
+Article P95 & 920.0 words \\
+Summary P95 & 29.0 words \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/length.png}\par\footnotesize Fig. 1. Training lengths before truncation or padding.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+GitHub Actions ran Python 3.11 and PyTorch on a Linux CPU runner. All random seeds were set to 42. For the recurrent model, teacher forcing supplies the previous reference token during training. Padding is excluded from cross-entropy. Each run retains the lowest validation loss. A GRU encodes each source. Luong dot-product attention masks source padding and combines encoder states with the decoder output.
+\subsection{Data Split Approach}
+Truncate recurrent inputs at 400 words and targets at 40. Use separate training vocabularies of 5,000 words for articles and summaries. Compare Lead-1, the GRU and T5-small. Cache frozen encoder states and fine-tune the last T5 decoder block and final normalisation layer. T5 uses up to 128 input and 40 output subwords. Four-beam T5 decoding blocks repeated trigrams.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Component & Setting & Detail \\\hline
+GRU embedding & 64 & word level \\
+Hidden size & 96 & one layer \\
+GRU Adam & 0.001 & batch 64 \\
+GRU duration & 3 epochs max & patience 2 \\
+T5 AdamW & 0.0001 & batch 16 \\
+T5 duration & 2 epochs & best validation \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test comparison}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\hline
+System & R1 & R2 & RL & Words \\\hline
+Greedy & 0.100 & 0.012 & 0.089 & 15.809 \\
+Beam4 & 0.121 & 0.016 & 0.102 & 14.388 \\
+Lead1 & 0.162 & 0.016 & 0.119 & 20.072 \\
+T5 & 0.207 & 0.037 & 0.158 & 17.675 \\
+\hline\end{tabular}\end{center}
+R1, R2 and RL denote ROUGE F1. Lead-1 copies the first sentence. The two GRU rows use greedy and four-beam decoding.
+\clearpage
+\noindent\textbf{C2 / One-sentence news summarisation}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/GRU-loss.png}\par\footnotesize Fig. 2. Token cross-entropy on training and validation sets.\end{center}
+\subsection{Observed differences}
+GRU and T5 training took 247.1 and 1316.8 seconds respectively. T5 reached 0.1577 ROUGE-L against 0.1195 for Lead-1. Novel reference bigrams accounted for 86.42 percent. Mean summary-to-source length ratio was 0.1013. The 400-word cap truncated 33.77 percent of GRU inputs. The first 20 T5 outputs were checked against the full articles by Codex. Seven contained an unsupported claim, 12 were supported and one was too garbled to judge. For example, one summary converted an international appearance into a claim of team captaincy. These counts are an AI-assisted audit, subject to student review.
+
+\newpage
+\begin{center}\includegraphics[width=.9\linewidth,height=.19\textheight,keepaspectratio]{../../figures/T5-loss.png}\par\footnotesize Fig. 3. T5 training and validation loss across two epochs.\end{center}
+\section{Conclusion}
+The fine-tuned T5 model recorded the highest scores on all three ROUGE measures. Overlap cannot establish factual accuracy. The student review of the 20 cases is outstanding. Longer inputs could recover details omitted by truncation.
+\section*{Reproducibility}
+The executed notebook includes the predictions used for illustration, loss curves, device information and full metric table. Tokenisation and decoding settings are fixed for each comparison. Test rankings are descriptive.
+\section*{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\section*{References}
+[1] Narayan, Cohen and Lapata, Do Not Read, Just Look: Extreme Summarization of BBC News, EMNLP 2018. \url{https://huggingface.co/datasets/EdinburghNLP/xsum}\par
+\medskip [2] Lin, ROUGE: A Package for Automatic Evaluation of Summaries, 2004.\par
+\medskip [3] PyTorch, \url{https://pytorch.org}. Experiment notebook and results, \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/C2_News_Summarisation}
+\end{document}

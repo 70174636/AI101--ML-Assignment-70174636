@@ -17,3 +17,5 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 kaggle.json
+manual_review.html
+70174636_C2_review.json
