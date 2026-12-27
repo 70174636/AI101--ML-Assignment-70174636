@@ -1,7 +1,11 @@
-# B2 Wine Review Scores
+# B2 · Wine Review Scores
+
+[Notebook](B2_notebook.ipynb) · [Dataset](data/README.md) · [Figures](figures) · [Report](report)
 
 Estimate Wine Enthusiast points from tasting notes, price and origin using MAE.
 
-Compare Mean, Ridge, SGD, LightGBM. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](B2_Wine_Review_Scores.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
+**Models** · Mean, Ridge, SGD, LightGBM
 
-[Independent development output](development.txt) is separate from the full notebook test comparison. See the [root notes](../README.md) for data scope.
+[Preliminary result](development.txt) · Sample mean MAE 2.4443
+
+Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).

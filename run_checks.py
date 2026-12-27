@@ -14,5 +14,5 @@ for task in sys.argv[1:] or ['A1','A2','A3','B1','B2','B3']:
     output=subprocess.check_output([sys.executable,*args],cwd=folder if script else root,text=True)
     print(task,output,end='')
     (folder/'development.txt').write_text(
-        'Independent diagnostic only. See README.md at the repository root for scope.\n'+output,
+        'Independent diagnostic only. See RUNS.md at the repository root for scope.\n'+output,
         encoding='utf8')

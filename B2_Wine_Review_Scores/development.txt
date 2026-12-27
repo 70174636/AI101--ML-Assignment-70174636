@@ -1,2 +1,2 @@
-Independent diagnostic only. See README.md at the repository root for scope.
+Independent diagnostic only. See RUNS.md at the repository root for scope.
 B2 11889 3000 mean 88.29068887206661 MAE 2.444309361594751 RMSE 2.980930797254758

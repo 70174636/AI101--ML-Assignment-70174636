@@ -1,7 +1,11 @@
-# A3 Dry Bean Varieties
+# A3 · Dry Bean Varieties
+
+[Notebook](A3_notebook.ipynb) · [Dataset](data/README.md) · [Figures](figures) · [Report](report)
 
 Identify seven varieties from seed geometry using macro F1.
 
-Compare Logistic, RBF SVM, forest. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](A3_Dry_Bean_Varieties.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
+**Models** · Logistic, RBF SVM, forest
 
-[Independent development output](development.txt) is separate from the full notebook test comparison. See the [root notes](../README.md) for data scope.
+[Preliminary result](development.txt) · Centroid development macro F1 0.9147
+
+Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).

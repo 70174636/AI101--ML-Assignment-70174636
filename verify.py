@@ -40,7 +40,7 @@ for folder in tasks:
         parts=scope['stratified'](labels,.2 if task=='A1' else .15)
         assert sorted(sum(parts,[]))==list(range(len(labels)))
         assert list(map(len,parts))==([455,0,114] if task=='A1' else [700,150,150])
-for path in [Path('README.md'),*Path().glob('*/README.md'),*Path().glob('*/data/README.md')]:
+for path in Path().rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8-sig')):
         if not link.startswith(('http','#')):
             assert (path.parent/link).exists(),(path,link)

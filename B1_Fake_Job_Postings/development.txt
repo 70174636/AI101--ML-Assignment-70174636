@@ -1,2 +1,2 @@
-Independent diagnostic only. See README.md at the repository root for scope.
+Independent diagnostic only. See RUNS.md at the repository root for scope.
 B1 11025 2362 Counter({(0, 0): 2238, (1, 0): 68, (1, 1): 38, (0, 1): 18}) fraud F1 0.4691358024691358

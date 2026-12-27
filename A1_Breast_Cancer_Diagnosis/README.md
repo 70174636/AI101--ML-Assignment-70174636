@@ -1,7 +1,11 @@
-# A1 Breast Cancer Diagnosis
+# A1 · Breast Cancer Diagnosis
+
+[Notebook](A1_notebook.ipynb) · [Dataset](data/README.md) · [Figures](figures) · [Report](report)
 
 Classify Wisconsin nuclei as malignant or benign from 30 measurements. Missed malignancies make recall important.
 
-Compare Logistic, RBF SVM, forest. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](A1_Breast_Cancer_Diagnosis.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
+**Models** · Logistic, RBF SVM, forest
 
-[Independent development output](development.txt) is separate from the full notebook test comparison. See the [root notes](../README.md) for data scope.
+[Preliminary result](development.txt) · Logistic CV F1 0.9703
+
+Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).

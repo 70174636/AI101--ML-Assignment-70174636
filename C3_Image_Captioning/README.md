@@ -1,7 +1,11 @@
-# C3 Image Captioning
+# C3 · Image Captioning
+
+[Notebook](C3_notebook.ipynb) · [Dataset](data/README.md) · [Figures](figures) · [Report](report)
 
 Describe Flickr8k images using BLEU against five references.
 
-Compare ResNet50 and EfficientNet-B0 with LSTM. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](C3_Image_Captioning.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
+**Models** · ResNet50 and EfficientNet-B0 with LSTM
 
-Use a fresh GPU runtime. Keep last and best checkpoints on persistent storage. The revised notebook has no verified loss curves, generated text or test scores yet.
+GPU training and evaluation are pending.
+
+Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).

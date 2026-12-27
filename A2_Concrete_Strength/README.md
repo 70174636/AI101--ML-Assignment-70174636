@@ -1,7 +1,11 @@
-# A2 Concrete Strength
+# A2 · Concrete Strength
+
+[Notebook](A2_notebook.ipynb) · [Dataset](data/README.md) · [Figures](figures) · [Report](report)
 
 Estimate compressive strength in MPa from mix and age using RMSE.
 
-Compare Linear, polynomial Ridge, forest. See [data instructions](data/README.md). Install the [dependencies](../requirements.txt) and run [the notebook](A2_Concrete_Strength.ipynb) here in order. Retrain to reconstruct models. Review outputs before use.
+**Models** · Linear, polynomial Ridge, forest
 
-[Independent development output](development.txt) is separate from the full notebook test comparison. See the [root notes](../README.md) for data scope.
+[Preliminary result](development.txt) · Linear CV RMSE 10.4483 MPa
+
+Run the notebook in order from this directory. See the [setup and experiment notes](../RUNS.md).
