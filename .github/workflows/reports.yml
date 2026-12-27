@@ -13,7 +13,7 @@ jobs:
       - name: Install IEEE conference template and PDF checks
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-publishers poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-publishers poppler-utils
       - name: Typeset and check each report
         run: |
           for file in */report/source/70174636_*_Report.tex; do
@@ -28,7 +28,10 @@ jobs:
                 sed -i '/^\\newpage$/d' "$tex"
                 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$tex" > compile.txt
               fi
-              pdftotext "$pdf" - | grep -q 'Disclosure'
+              pdftotext "$pdf" report.txt
+              grep -i 'Disclosure' report.txt
+              pdfinfo "$pdf" | grep Pages
+              grep 'Overfull' compile.txt || true
               cp "$pdf" ..
               git add "$tex" "../$pdf"
             )
