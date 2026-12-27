@@ -31,12 +31,16 @@ def check(folder):
         rows=list(csv.DictReader(f))
     assert len(rows)>1
     columns={'A1':'precision recall F1 AUC','A2':'MAE RMSE R2','A3':'accuracy macro weighted',
-             'B1':'precision recall F1 PR ROC','B2':'MAE MSE RMSE R2','B3':'accuracy macro weighted ordinal_MAE'}
+             'B1':'precision recall F1 PR ROC','B2':'MAE MSE RMSE R2','B3':'accuracy macro weighted ordinal_MAE',
+             'C1':'BLEU chrF','C2':'rouge1 rouge2 rougeL length','C3':'BLEU1 BLEU2 BLEU3 BLEU4 Distinct'}
     if task in columns:
         for row in rows:
             values=[float(row[k]) for k in columns[task].split()]
             assert all(math.isfinite(v) for v in values)
-            assert ' & '.join(f'{v:.3f}' for v in values) in tex,(task,row)
+            shown=[f'{v:.3f}' for v in values]
+            if task=='C3':
+                shown[-1]=row['Distinct']
+            assert ' & '.join(shown) in tex,(task,row)
             assert row[''] in stream,(task,row[''])
     print(task,len(code),'executed cells,',len(images),'figures,',len(rows),'comparison rows')
 

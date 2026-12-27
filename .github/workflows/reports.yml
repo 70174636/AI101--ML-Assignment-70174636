@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Install IEEE conference template and PDF checks
         run: |
           sudo apt-get update -qq
@@ -21,6 +23,10 @@ jobs:
               cd "$(dirname "$file")"
               tex=$(basename "$file")
               pdf="${tex%.tex}.pdf"
+              if [ -f "../$pdf" ] && ! git diff --name-only HEAD^ HEAD 2>/dev/null | grep -Fq "$tex"; then
+                echo "Previously built: $pdf"
+                exit 0
+              fi
               pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$tex" > compile.txt || (tail -40 compile.txt; exit 1)
               pages=$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')
               echo "$pdf $pages"
@@ -29,7 +35,9 @@ jobs:
                 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$tex" > compile.txt
               fi
               pdftotext "$pdf" report.txt
-              grep -i 'Disclosure' report.txt
+              tr -d '[:space:]' < report.txt > compact.txt
+              grep -iq 'AIUseDisclosure' compact.txt
+              grep -iq 'OpenAI' compact.txt
               pdfinfo "$pdf" | grep Pages
               grep 'Overfull' compile.txt || true
               cp "$pdf" ..
