@@ -32,4 +32,3 @@ if __name__ == '__main__':
         scores.append(mean(e*e for e in errors)**.5)
     print('Raw, unique, training:',sheet.nrows-1,len(rows),len(train))
     print('Linear training CV RMSE (MPa):',scores,mean(scores),pstdev(scores))
-
