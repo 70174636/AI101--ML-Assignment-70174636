@@ -1,0 +1,82 @@
+\documentclass[conference,10pt,a4paper]{IEEEtran}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\begin{document}
+\title{C3 -- Image captioning on Flickr8k}
+\author{Fiza Nadeem \quad 70174636 \quad Section C\\
+Department of Intelligent Systems, The University of Lahore\\
+AI-101, Fall 2026 \quad Dr. Muhammad Awais\\
+\footnotesize\url{https://github.com/70174636/AI101--ML-Assignment-70174636}}
+\maketitle
+\raggedbottom
+\section{Introduction}
+A caption must describe the specific scene as well as form a readable sentence. Two frozen image encoders were compared with the same recurrent decoder and search widths. The highest test BLEU4 was 0.204 for ResNet50 beam 3.
+\section{Problem Statement}
+Generate words from an unseen photograph. Evaluate corpus BLEU at orders one to four against all five human descriptions. Count distinct generated words separately.
+\section{Dataset Used}
+Flickr8k pairs photographs with crowdsourced English captions. The adityajn105 Kaggle listing marks the dataset CC0. Lowercase the text, strip punctuation, collapse spaces and add start and end tokens. The vocabulary requires five training occurrences.
+\section{Dataset Statistics}
+\begin{center}\small\textbf{Table I. Training and evaluation data}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\hline
+Measure & Value \\\hline
+Images and captions & 8,091 and 40,455 \\
+Image split & 6,000 / 1,000 / 1,091 \\
+Mean and median words & 10.82 and 10.0 \\
+Raw and retained types & 7469 / 2559 \\
+Test OOV rate & 0.0332 \\
+Blank training captions & 0 \\
+\hline\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/length.png}\par\footnotesize Fig. 1. Training lengths before truncation or padding.\end{center}
+\newpage
+\section{Methodology}
+\subsection{Learning Setting}
+GitHub Actions ran Python 3.11 and PyTorch on a Linux CPU runner. All random seeds were set to 42. For the recurrent model, teacher forcing supplies the previous reference token during training. Padding is excluded from cross-entropy. Each run retains the lowest validation loss.
+\subsection{Data Split Approach}
+Split by image before constructing the vocabulary. Store one feature vector per photograph using the ImageNet transforms for each backbone. Project the pooled feature to 256 units and add it to the LSTM state for each prefix. Apply tanh, dropout and a vocabulary projection.
+\subsection{Parameter Settings}
+\begin{center}\small\textbf{Table II. Settings}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\hline
+Component & Setting & Detail \\\hline
+Embedding & 128 & word level \\
+Hidden size & 256 & one layer \\
+Adam & 0.001 & 48 per batch \\
+Training & 5 epochs max & patience 2 \\
+LSTM dropout & 0.3 & merge layer \\
+Beam width & 1, 3, 5 & both encoders \\
+\hline\end{tabular}\end{center}
+\section{Results and Analysis}
+\subsection{Results}
+\begin{center}\small\textbf{Table III. Test comparison}\par\smallskip\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrr}\hline
+System & B1 & B2 & B3 & B4 & Types \\\hline
+R1 & 0.580 & 0.406 & 0.272 & 0.182 & 318.0 \\
+R3 & 0.624 & 0.439 & 0.302 & 0.204 & 315.0 \\
+R5 & 0.633 & 0.445 & 0.302 & 0.202 & 299.0 \\
+E1 & 0.560 & 0.387 & 0.256 & 0.169 & 297.0 \\
+E3 & 0.607 & 0.425 & 0.288 & 0.193 & 278.0 \\
+E5 & 0.625 & 0.436 & 0.294 & 0.197 & 270.0 \\
+\hline\end{tabular}\end{center}
+R denotes ResNet-50 and E denotes EfficientNet-B0. The number after each letter is the beam width. Width one is greedy decoding. B1 to B4 denote corpus BLEU orders, on a zero to one scale.
+\clearpage
+\noindent\textbf{C3 / Image captioning on Flickr8k}
+\begin{center}\includegraphics[width=.99\linewidth,height=.265\textheight,keepaspectratio]{../../figures/ResNet50-loss.png}\par\footnotesize Fig. 2. ResNet-50 decoder loss by epoch.\end{center}
+\subsection{Observed differences}
+ResNet-50 and EfficientNet decoder training took 128.2 and 124.1 seconds, respectively. These times exclude the initial feature extraction. ResNet-50 improved from 0.1823 to 0.2044 BLEU-4 at width three. At width five the score was 0.2018 and distinct words fell to 299 from 318 with greedy search. EfficientNet used 270 words at width five. For one snow scene the prediction matched the reference ``two dogs play in the snow.'' In contrast, the chess-game example produced a boy on a bench and repeated the phrase ``blue shirt.'' Another prediction mentioned one girl and a dog where the references describe two girls in a garden.
+
+\newpage
+\begin{center}
+\includegraphics[width=.49\linewidth]{../../figures/caption0.png}
+\includegraphics[width=.49\linewidth]{../../figures/caption5.png}
+\par\footnotesize Fig. 3. The snow scene and the chess match. The model described a boy on a bench for the second photograph.
+\end{center}
+\section{Conclusion}
+The six caption examples in the notebook are selected by sentence BLEU. Reference overlap cannot check every colour, count or action. A spatial attention model could use local image regions instead of one pooled vector.
+\section*{Reproducibility}
+The executed notebook includes the predictions used for illustration, loss curves, device information and full metric table. Tokenisation and decoding settings are fixed for each comparison. Test rankings are descriptive.
+\section*{AI Use Disclosure}
+OpenAI Codex (GPT-6) assisted with notebook code, execution, checks, report text and tables. GitHub Actions ran the notebooks. The results were transcribed from saved outputs. Personal verification and interpretation by the student are still required.
+\section*{References}
+[1] Hodosh, Young and Hockenmaier, Framing Image Description as a Ranking Task, JAIR, 2013. Flickr8k. \url{https://www.kaggle.com/datasets/adityajn105/flickr8k}\par
+\medskip [2] Papineni et al., BLEU, ACL 2002. NLTK corpus BLEU.\par
+\medskip [3] PyTorch, \url{https://pytorch.org}. Experiment notebook and results, \url{https://github.com/70174636/AI101--ML-Assignment-70174636/tree/main/C3_Image_Captioning}
+\end{document}
