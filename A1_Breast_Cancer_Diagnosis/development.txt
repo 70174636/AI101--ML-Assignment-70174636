@@ -1,0 +1,2 @@
+Independent diagnostic only. See README.md at the repository root for scope.
+Training fold malignant F1 [1.0, 0.9850746268656716, 0.9538461538461539, 0.9428571428571428, 0.9696969696969697] 0.9702949786531876 0.020613503243817055

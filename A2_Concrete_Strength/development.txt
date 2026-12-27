@@ -1,0 +1,3 @@
+Independent diagnostic only. See README.md at the repository root for scope.
+Raw, unique, training: 1030 1005 804
+Linear training CV RMSE (MPa): [11.211637487416546, 10.81431516273974, 10.29502369567234, 10.330582335478937, 9.589878853033298] 10.448287506868173 0.5460566193791043

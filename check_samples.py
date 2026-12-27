@@ -20,11 +20,23 @@ def read(task,filename,n):
         if key:
             unique.setdefault(key,row)
     records=list(unique.items())
-    random.Random(42).shuffle(records)
+    rng=random.Random(42)
+    if task=='B1':
+        groups=defaultdict(list)
+        for pair in records:
+            groups[pair[1]['fraudulent']].append(pair)
+        train,dev=[],[]
+        for group in groups.values():
+            rng.shuffle(group)
+            count=round(.15*len(group))
+            train.extend(group[2*count:])
+            dev.extend(group[count:2*count])
+        return train,dev
+    rng.shuffle(records)
     return records[n//5:],records[:n//5]
 
 def jobs():
-    train,dev=read('B1','fake_job_postings.csv',6000)
+    train,dev=read('B1','fake_job_postings.csv',17880)
     # A small text-only multinomial NB with equal class priors.
     freq=[Counter(),Counter()]
     for text,row in train:

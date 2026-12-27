@@ -1,0 +1,2 @@
+Independent diagnostic only. See README.md at the repository root for scope.
+A3 9483 2030 nearest centroid macro F1 0.9147004035852692

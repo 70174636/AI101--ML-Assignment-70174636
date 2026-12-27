@@ -1,0 +1,4 @@
+Independent diagnostic only. See README.md at the repository root for scope.
+Clean, train, validation, held out 22635 15847 3394 3394
+Validation macro F1 0.39711825480165913
+Validation accuracy 0.6449616971125516
