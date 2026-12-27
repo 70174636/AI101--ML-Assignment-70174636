@@ -8,11 +8,11 @@ openpyxl>=3.1
 xlrd>=2.0
 lightgbm>=4.3,<5
 kagglehub>=0.3
-torch>=2.6,<3
-torchvision>=0.21,<1
+torch==2.7.1
+torchvision==0.22.1
 Pillow>=10
 datasets>=3,<5
-transformers>=4.48,<5
+transformers==4.55.4
 sentencepiece>=0.2
 sacremoses>=0.1
 sacrebleu>=2.4,<3

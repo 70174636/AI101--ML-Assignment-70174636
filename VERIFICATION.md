@@ -11,7 +11,7 @@ The reference documents are Assignment_ML_Three_Data_Modalities.pdf, pages 5–2
 
 ## Implementation checklist
 
-The following rows describe code coverage. Pools A and B have saved executions, figures and report drafts. The last column identifies points for personal review.
+The following rows describe code coverage. All nine tasks have saved executions, figures and two-page reports. The last column identifies points for personal review.
 
 |ID|Implemented checks and comparisons|Evidence needed|
 |---|---|---|
@@ -28,19 +28,24 @@ The following rows describe code coverage. Pools A and B have saved executions, 
 Pool B compares structured, text and combined inputs on a common test set. Pool C prints hardware and timing and saves loss curves and checkpoints. Hugging Face dataset metadata and both specified text model config endpoints returned HTTP 200. Flickr8k was downloaded successfully. Both frozen CNN backbones and their LSTM decoders were evaluated on 1,091 images.
 
 - [x] A1 through B3 executed from fresh kernels with all 45 code cells saved.
-- [x] Six PDF reports and their source files are linked from the task folders.
+- [x] Nine PDF reports and their source files are linked from the task folders. Pool C adds 30 executed cells.
 
 ## Common requirements and release gates
 
 - [x] Inspect original sources, branch from main and preserve history.
 - [x] One notebook per task, student details, seven section headings, reproducible seeds, source instructions and local links.
-- [x] Static compilation and partition checks via verify.py. Independent development checks are documented in README.md.
-- [ ] Install and test the full Python 3.11 environment. Repeat all nine runs from clean kernels and preserve outputs.
-- [ ] Inspect train-only transformations, validation selections, test metrics, plots, errors and limits from the real runs.
-- [ ] Verify each task's author, licence and collection details, cite sources and check all table values against executed outputs.
-- [ ] Prepare nine A4 IEEE double-column reports at 10 pt in report/70174636_ID_Report.pdf with source in report/source/. Two pages of content maximum. Only disclosure and references may extend to page three.
-- [ ] Include task, name, roll, section, repository, introduction, problem, dataset, statistics, learning setting, split, parameter table, results, analysis, conclusion, disclosure and references. Include at least one EDA plot and a key result figure with labels and captions.
-- [ ] Student personally verifies experiments and writes interpretations. Match the AI disclosures and prepare to explain every decision.
-- [ ] Check at least five meaningful commits per task, submission eligibility, verified merge, final tag, public access and CR confirmation. No late acceptance is assumed.
+- [x] Static compilation and partition checks via verify.py. Independent development checks are documented in RUNS.md.
+- [x] All nine notebooks executed in separate Python 3.11 kernels on GitHub Actions. The successful C2 run replaces its timed-out first run.
+- [x] Check saved execution order, output errors, PNG files, CSV tables and corresponding model rows in the report sources. There are 75 executed cells, 59 PNG figures and 47 comparison rows.
+- [x] Compile nine 10 pt A4 IEEE two-column reports with the student name, registration number, section, repository, experiment details, disclosure and references. Each PDF has two pages.
+- [x] Preserve the existing remote and history. Each task directory has more than five commits touching its contents. No timestamps were altered.
+- [ ] Student independently verifies the experimental results, reviews the 20 XSum cases and writes or confirms her own interpretations before any declaration of responsibility.
+- [ ] Confirm eligibility with the instructor. The original deadline was 30 November 2026 and the one-week late window has passed. No submission tag, CR contact or grading outcome is claimed for this revision.
 
-The instructor does not permit AI analysis of results the student did not produce. The draft records measurements and review questions without certifying student authorship or completed reports.
+## Findings to discuss
+
+A1 reached 96.47% recall on out-of-fold predictions but missed the 95% target on the independent test set at 88.10%. Test labels were not used to retune the threshold. In A2 and A3, the validation choice differs from the lowest test RMSE or highest test macro F1. The reports retain both rankings. B1 and B3 include class-weight and threshold experiments as appropriate. The B2 results use the full 130k source, superseding the sample check.
+
+The C1 GRU sometimes returned repeated unknown tokens. The Marian comparison has potential pretraining overlap. The C2 factuality count is a provisional AI-assisted review. The C3 examples include descriptions that name objects absent from the references. None of these scores establishes real-world suitability.
+
+The brief requires the student to produce and check her own results and explain them in a viva. The repository records AI assistance and cannot certify personal verification on the student's behalf.

@@ -4,6 +4,12 @@
 
 [Pool A and B execution](https://github.com/70174636/AI101--ML-Assignment-70174636/actions/runs/52089292985) used separate Python 3.11 kernels. The six comparison tables use full datasets after cleaning. Notebook outputs include fold and validation scores, model settings, errors and test results.
 
+[OPUS-100 and Flickr8k](https://github.com/70174636/AI101--ML-Assignment-70174636/actions/runs/52089453605) completed in individual jobs. The overall run shows cancellation because the first XSum job reached its time limit. C1 evaluated 2,000 official test pairs. C3 compared six decoding configurations against all five references for 1,091 images.
+
+[Successful XSum rerun](https://github.com/70174636/AI101--ML-Assignment-70174636/actions/runs/52130848821) used the prescribed 20,000/1,000/1,000 samples. The GRU read up to 400 words. To fit the CPU budget, T5 cached frozen encoder states for 128-subword inputs and trained 4,196,352 parameters in its last decoder block and final layer norm for two epochs. The [sample audit](C2_News_Summarisation/FACT_CHECK.md) distinguishes unsupported claims from unclear wording.
+
+Sequence runs used a CPU build of PyTorch 2.7.1, torchvision 0.22.1 and transformers 4.55.4. Reruns on other hardware may differ slightly. The repository deliberately excludes weights, raw datasets and full source articles. Archives titled original.pdf refer to earlier submissions.
+
 ## Preliminary diagnostics
 
 
@@ -19,7 +25,7 @@ All scores below come from separate Python checks. They cannot establish the bes
 
 ## Run locally
 
-Use Python 3.11 and activate an isolated environment. The local diagnostic checks used Python 3.13.9 with xlrd for A2. The full dependency set still needs an installation test.
+Use Python 3.11 and activate an isolated environment. The local diagnostic checks used Python 3.13.9 with xlrd for A2. The recorded runs installed the requirements for each pool separately. A single combined environment has not been tested locally.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -37,6 +43,6 @@ Upload one linked notebook to a fresh runtime. Choose a GPU for Pool C. Run all 
 
 ## Reproduce the checks
 
-Run `python run_checks.py` to regenerate the six development.txt files after preparing all six datasets. For individual checks, run check_logistic.py inside A1 with breast_cancer.csv under data/, check_linear.py inside A2 with Concrete_Data.xls, and check_nb.py inside B3 with the original CSV. From the root, run `python check_samples.py B1 B2` with the prescribed CSVs. Run `python verify.py --submission` to detect missing artifacts. Manual review remains essential.
+Run `python run_checks.py` to regenerate the six development.txt files after preparing all six datasets. For individual checks, run check_logistic.py inside A1 with breast_cancer.csv under data/, check_linear.py inside A2 with Concrete_Data.xls, and check_nb.py inside B3 with the original CSV. From the root, run `python check_samples.py B1 B2` with the prescribed CSVs. Run `python verify.py --submission` for completeness and `python check_results.py` for execution order, figures and numerical tables. Manual review remains essential.
 
 See [audit and rubric](VERIFICATION.md) and [AI disclosure](AI_DISCLOSURE.md).

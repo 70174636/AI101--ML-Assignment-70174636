@@ -1,3 +1,5 @@
-# C2 · Figures
+# C2 figures
 
-Article lengths and loss curves for GRU and T5. The notebook saves the plots here during execution.
+- [GRU-loss](<GRU-loss.png>)
+- [length](<length.png>)
+- [T5-loss](<T5-loss.png>)
